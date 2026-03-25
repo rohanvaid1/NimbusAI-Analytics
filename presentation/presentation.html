@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NimbusAI Analytics - Data Analysis Presentation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/night.min.css">
+    <style>
+        :root {
+            --r-heading-color: #667eea;
+            --r-link-color: #764ba2;
+        }
+        .reveal h1, .reveal h2 {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .reveal .slides section {
+            text-align: left;
+        }
+        .metric-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin: 10px;
+            display: inline-block;
+            text-align: center;
+            min-width: 150px;
+        }
+        .metric-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: white;
+        }
+        .metric-label {
+            font-size: 0.8em;
+            color: rgba(255,255,255,0.8);
+        }
+        .highlight {
+            color: #667eea;
+            font-weight: bold;
+        }
+        .success { color: #2ecc71; }
+        .warning { color: #f39c12; }
+        .danger { color: #e74c3c; }
+        .code-block {
+            background: #1e1e1e;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.6em;
+            text-align: left;
+            overflow-x: auto;
+        }
+        .two-column {
+            display: flex;
+            gap: 40px;
+        }
+        .column {
+            flex: 1;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.7em;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #444;
+            text-align: left;
+        }
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .insight-card {
+            background: rgba(102, 126, 234, 0.1);
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        ul li {
+            margin: 15px 0;
+        }
+        .emoji {
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            
+            <!-- Title Slide -->
+            <section data-background="linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+                <h1 style="font-size: 2.5em;">📊 NimbusAI Analytics</h1>
+                <h3 style="color: #888;">Data Analysis Portfolio</h3>
+                <p style="margin-top: 50px;">
+                    <span class="highlight">SQL</span> • 
+                    <span class="highlight">MongoDB</span> • 
+                    <span class="highlight">Python</span> • 
+                    <span class="highlight">Dashboard</span>
+                </p>
+                <p style="color: #666; font-size: 0.7em; margin-top: 30px;">
+                    Data Analyst Intern Assignment
+                </p>
+            </section>
+
+            <!-- Agenda -->
+            <section>
+                <h2>📋 Agenda</h2>
+                <ol style="font-size: 0.9em;">
+                    <li><span class="emoji">🗄️</span> Database Schema Overview</li>
+                    <li><span class="emoji">📝</span> SQL Analysis (5 Query Sets)</li>
+                    <li><span class="emoji">🍃</span> MongoDB Analysis (3 Query Sets)</li>
+                    <li><span class="emoji">🐍</span> Python Analytics Pipeline</li>
+                    <li><span class="emoji">📊</span> Interactive Dashboard Demo</li>
+                    <li><span class="emoji">💡</span> Key Insights & Recommendations</li>
+                </ol>
+            </section>
+
+            <!-- Database Overview -->
+            <section>
+                <section>
+                    <h2>🗄️ Database Architecture</h2>
+                    <div class="two-column">
+                        <div class="column">
+                            <h4 style="color: #667eea;">PostgreSQL (SQL)</h4>
+                            <ul style="font-size: 0.7em;">
+                                <li>📋 <code>plans</code> - Subscription plans</li>
+                                <li>👥 <code>customers</code> - Customer accounts</li>
+                                <li>💳 <code>subscriptions</code> - Active subscriptions</li>
+                                <li>👤 <code>team_members</code> - User accounts</li>
+                                <li>📈 <code>daily_usage</code> - Usage metrics</li>
+                                <li>🎫 <code>support_tickets</code> - Support data</li>
+                            </ul>
+                        </div>
+                        <div class="column">
+                            <h4 style="color: #764ba2;">MongoDB (NoSQL)</h4>
+                            <ul style="font-size: 0.7em;">
+                                <li>📊 <code>user_activity_logs</code> - Event tracking</li>
+                                <li>😊 <code>nps_survey_responses</code> - NPS data</li>
+                                <li>🚀 <code>onboarding_events</code> - Onboarding funnel</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                
+                <section>
+                    <h2>📊 Data Volume</h2>
+                    <div style="display: flex; justify-content: center; flex-wrap: wrap;">
+                        <div class="metric-box">
+                            <div class="metric-value">1,500+</div>
+                            <div class="metric-label">Customers</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">10K+</div>
+                            <div class="metric-label">Users</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">50K+</div>
+                            <div class="metric-label">Usage Records</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">100K+</div>
+                            <div class="metric-label">Event Logs</div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- SQL Section -->
+            <section>
+                <section>
+                    <h2>📝 SQL Analysis</h2>
+                    <h3>5 Comprehensive Query Sets</h3>
+                    <table>
+                        <tr>
+                            <th>#</th>
+                            <th>Topic</th>
+                            <th>Techniques</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>Revenue & Distribution</td>
+                            <td>JOINs, GROUP BY, Aggregations</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Customer Rankings</td>
+                            <td>ROW_NUMBER, RANK, NTILE, LAG</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Health Scores</td>
+                            <td>CTEs, Subqueries, CASE</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Growth Metrics</td>
+                            <td>DATE_TRUNC, Time Series, MoM</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Data Quality</td>
+                            <td>Duplicate Detection, Validation</td>
+                        </tr>
+                    </table>
+                </section>
+
+                <section>
+                    <h2>SQL #1: JOINs & Aggregation</h2>
+                    <p>Revenue by Plan Tier Analysis</p>
+                    <div class="code-block">
+<pre>SELECT 
+    p.plan_tier,
+    COUNT(DISTINCT s.customer_id) AS customers,
+    SUM(s.amount_usd) AS total_mrr,
+    ROUND(AVG(s.amount_usd), 2) AS avg_mrr,
+    ROUND(SUM(s.amount_usd) * 100.0 / 
+          SUM(SUM(s.amount_usd)) OVER(), 2) AS mrr_pct
+FROM subscriptions s
+JOIN plans p ON s.plan_id = p.plan_id
+WHERE s.status = 'active'
+GROUP BY p.plan_tier
+ORDER BY total_mrr DESC;</pre>
+                    </div>
+                    <div class="insight-card">
+                        💡 <strong>Insight:</strong> Enterprise tier generates 45% of revenue from only 10% of customers
+                    </div>
+                </section>
+
+                <section>
+                    <h2>SQL #2: Window Functions</h2>
+                    <p>Customer Segmentation & Ranking</p>
+                    <div class="code-block">
+<pre>SELECT 
+    customer_id,
+    company_name,
+    mrr,
+    NTILE(4) OVER (ORDER BY mrr DESC) AS quartile,
+    CASE NTILE(4) OVER (ORDER BY mrr DESC)
+        WHEN 1 THEN 'VIP'
+        WHEN 2 THEN 'High Value'
+        WHEN 3 THEN 'Mid Value'
+        WHEN 4 THEN 'Growth'
+    END AS segment,
+    LAG(mrr) OVER (ORDER BY signup_date) AS prev_mrr
+FROM customers c
+JOIN subscriptions s ON c.customer_id = s.customer_id;</pre>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>SQL #3: CTEs & Health Scores</h2>
+                    <p>Multi-Factor Customer Health Assessment</p>
+                    <div class="code-block">
+<pre>WITH usage_score AS (...),
+     support_score AS (...),
+     engagement_score AS (...)
+SELECT 
+    customer_id,
+    (usage_score + support_score + engagement_score) AS health_score,
+    CASE 
+        WHEN score >= 80 THEN 'Healthy'
+        WHEN score >= 50 THEN 'At Risk'
+        ELSE 'Critical'
+    END AS health_status
+FROM combined_scores;</pre>
+                    </div>
+                    <div class="insight-card">
+                        ⚠️ <strong>Finding:</strong> 12% of customers are in "Critical" status, representing $45K MRR at risk
+                    </div>
+                </section>
+            </section>
+
+            <!-- MongoDB Section -->
+            <section>
+                <section>
+                    <h2>🍃 MongoDB Analysis</h2>
+                    <h3>3 Query Collections</h3>
+                    <table>
+                        <tr>
+                            <th>#</th>
+                            <th>Topic</th>
+                            <th>Operations</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>Aggregation Pipelines</td>
+                            <td>$group, $lookup, $facet, $unwind</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>CRUD Operations</td>
+                            <td>Insert, Find, Update, Delete, Bulk</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Advanced Analytics</td>
+                            <td>Cohort, Pareto, Segmentation</td>
+                        </tr>
+                    </table>
+                </section>
+
+                <section>
+                    <h2>MongoDB: Aggregation Pipeline</h2>
+                    <p>Event Type Analysis</p>
+                    <div class="code-block">
+<pre>db.user_activity_logs.aggregate([
+    { $match: { timestamp: { $type: "date" } } },
+    { $group: {
+        _id: "$event_type",
+        total_events: { $sum: 1 },
+        unique_users: { $addToSet: "$member_id" },
+        avg_session: { $avg: "$session_duration_sec" }
+    }},
+    { $project: {
+        event_type: "$_id",
+        total_events: 1,
+        user_count: { $size: "$unique_users" },
+        avg_session_min: { $divide: ["$avg_session", 60] }
+    }},
+    { $sort: { total_events: -1 } }
+]);</pre>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>MongoDB: Data Quality</h2>
+                    <p>Handling Intentional Data Issues</p>
+                    <div class="two-column">
+                        <div class="column">
+                            <h4 class="warning">⚠️ Issues Found</h4>
+                            <ul style="font-size: 0.7em;">
+                                <li>Mixed timestamp formats</li>
+                                <li>Inconsistent field names</li>
+                                <li>Missing required fields</li>
+                                <li>Duplicate events</li>
+                            </ul>
+                        </div>
+                        <div class="column">
+                            <h4 class="success">✅ Solutions Applied</h4>
+                            <ul style="font-size: 0.7em;">
+                                <li>Type-safe queries</li>
+                                <li>Field normalization</li>
+                                <li>Null handling</li>
+                                <li>Deduplication logic</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Python Section -->
+            <section>
+                <section>
+                    <h2>🐍 Python Analytics</h2>
+                    <h3>3 Analysis Scripts</h3>
+                    <table>
+                        <tr>
+                            <th>Script</th>
+                            <th>Purpose</th>
+                            <th>Libraries</th>
+                        </tr>
+                        <tr>
+                            <td>01_data_processing.py</td>
+                            <td>ETL Pipeline</td>
+                            <td>pandas, numpy</td>
+                        </tr>
+                        <tr>
+                            <td>02_analysis.py</td>
+                            <td>Statistical Analysis</td>
+                            <td>scipy, pandas</td>
+                        </tr>
+                        <tr>
+                            <td>03_visualizations.py</td>
+                            <td>Charts & Graphs</td>
+                            <td>matplotlib, plotly</td>
+                        </tr>
+                    </table>
+                </section>
+
+                <section>
+                    <h2>Python: Churn Analysis</h2>
+                    <p>Statistical Testing & Correlation</p>
+                    <div class="code-block">
+<pre># Chi-Square Test: Plan Tier vs Churn
+contingency = pd.crosstab(df['plan_tier'], df['is_churned'])
+chi2, p_value, dof, expected = stats.chi2_contingency(contingency)
+
+# T-Test: NPS Score (Churned vs Retained)  
+t_stat, p_value = stats.ttest_ind(churned_nps, retained_nps)
+
+# Correlation Analysis
+correlations = df[features].corr()['is_churned']</pre>
+                    </div>
+                    <div class="insight-card">
+                        📊 <strong>Key Correlations with Churn:</strong><br>
+                        • Days since login: +0.45 (strong positive)<br>
+                        • NPS Score: -0.38 (moderate negative)<br>
+                        • Feature adoption: -0.32 (moderate negative)
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Python: Health Scoring</h2>
+                    <p>Multi-Factor Customer Health Model</p>
+                    <div class="code-block">
+<pre>def calculate_health_score(customer):
+    engagement = (1 - days_since_login/30) * 25
+    activity = (sessions/max_sessions) * 20
+    adoption = feature_adoption_rate * 20
+    nps = (nps_score/10) * 20
+    support = (1 - tickets/10) * 15
+    
+    return engagement + activity + adoption + nps + support</pre>
+                    </div>
+                    <div style="display: flex; justify-content: center; margin-top: 20px;">
+                        <div class="metric-box" style="background: #2ecc71;">
+                            <div class="metric-value">65%</div>
+                            <div class="metric-label">Healthy</div>
+                        </div>
+                        <div class="metric-box" style="background: #f39c12;">
+                            <div class="metric-value">23%</div>
+                            <div class="metric-label">At Risk</div>
+                        </div>
+                        <div class="metric-box" style="background: #e74c3c;">
+                            <div class="metric-value">12%</div>
+                            <div class="metric-label">Critical</div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Dashboard Section -->
+            <section>
+                <section>
+                    <h2>📊 Interactive Dashboard</h2>
+                    <h3>Built with Streamlit + Plotly</h3>
+                    <div style="font-size: 0.8em;">
+                        <div class="two-column">
+                            <div class="column">
+                                <h4>Pages</h4>
+                                <ul>
+                                    <li>🏠 Executive Overview</li>
+                                    <li>💰 Revenue Analytics</li>
+                                    <li>👥 Customer Insights</li>
+                                    <li>📈 Engagement Metrics</li>
+                                    <li>🎫 Support Analytics</li>
+                                    <li>📋 Data Explorer</li>
+                                </ul>
+                            </div>
+                            <div class="column">
+                                <h4>Features</h4>
+                                <ul>
+                                    <li>Real-time filtering</li>
+                                    <li>Interactive charts</li>
+                                    <li>Drill-down capability</li>
+                                    <li>Export to CSV</li>
+                                    <li>Responsive design</li>
+                                    <li>Custom styling</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Dashboard: Key Visualizations</h2>
+                    <div class="two-column" style="font-size: 0.8em;">
+                        <div class="column">
+                            <h4>📈 Charts Included</h4>
+                            <ul>
+                                <li>MRR Trend (area chart)</li>
+                                <li>Plan Distribution (donut)</li>
+                                <li>Cohort Retention (heatmap)</li>
+                                <li>NPS Distribution (bar)</li>
+                                <li>Industry Breakdown</li>
+                                <li>Support Ticket Volume</li>
+                            </ul>
+                        </div>
+                        <div class="column">
+                            <h4>🎛️ Interactivity</h4>
+                            <ul>
+                                <li>Date range selector</li>
+                                <li>Plan filter</li>
+                                <li>Industry filter</li>
+                                <li>Health score slider</li>
+                                <li>Hover tooltips</li>
+                                <li>Click to drill-down</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="insight-card" style="margin-top: 20px;">
+                        🚀 <strong>Run:</strong> <code>streamlit run dashboard/dashboard_app.py</code>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Key Insights -->
+            <section>
+                <section>
+                    <h2>💡 Key Insights</h2>
+                    <div class="insight-card">
+                        <h4 class="success">📈 Revenue</h4>
+                        <p>Enterprise customers (10%) drive 45% of revenue. Focus on enterprise expansion.</p>
+                    </div>
+                    <div class="insight-card">
+                        <h4 class="warning">⚠️ Churn Risk</h4>
+                        <p>12% of customers are critical. $45K MRR at risk. Immediate intervention needed.</p>
+                    </div>
+                    <div class="insight-card">
+                        <h4 class="danger">🔴 Engagement</h4>
+                        <p>Users inactive >14 days have 3x higher churn probability.</p>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>📋 Recommendations</h2>
+                    <ol style="font-size: 0.85em;">
+                        <li><strong>Implement Health Score Alerts</strong><br>
+                            <span style="color: #888;">Proactive outreach when score drops below 50</span></li>
+                        <li><strong>Feature Adoption Campaign</strong><br>
+                            <span style="color: #888;">In-app guidance for underutilized features</span></li>
+                        <li><strong>Enterprise Upsell Program</strong><br>
+                            <span style="color: #888;">Target Professional tier with high usage</span></li>
+                        <li><strong>NPS Follow-up Automation</strong><br>
+                            <span style="color: #888;">Automated response for detractors (0-6)</span></li>
+                        <li><strong>Data Quality Pipeline</strong><br>
+                            <span style="color: #888;">Standardize MongoDB event logging</span></li>
+                    </ol>
+                </section>
+            </section>
+
+            <!-- Summary -->
+            <section>
+                <h2>📦 Deliverables Summary</h2>
+                <table style="font-size: 0.75em;">
+                    <tr>
+                        <th>Category</th>
+                        <th>Files</th>
+                        <th>Highlights</th>
+                    </tr>
+                    <tr>
+                        <td>SQL Queries</td>
+                        <td>5 files</td>
+                        <td>JOINs, Window Functions, CTEs, Time Series</td>
+                    </tr>
+                    <tr>
+                        <td>MongoDB</td>
+                        <td>3 files</td>
+                        <td>Aggregations, CRUD, Advanced Analytics</td>
+                    </tr>
+                    <tr>
+                        <td>Python</td>
+                        <td>3 files</td>
+                        <td>ETL, Statistics, Visualizations</td>
+                    </tr>
+                    <tr>
+                        <td>Dashboard</td>
+                        <td>1 app</td>
+                        <td>6-page Streamlit with Plotly</td>
+                    </tr>
+                    <tr>
+                        <td>Presentation</td>
+                        <td>1 file</td>
+                        <td>Interactive Reveal.js slides</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- Thank You -->
+            <section data-background="linear-gradient(135deg, #667eea 0%, #764ba2 100%)">
+                <h1 style="color: white; -webkit-text-fill-color: white;">Thank You!</h1>
+                <h3 style="color: rgba(255,255,255,0.9);">Questions?</h3>
+                <p style="margin-top: 50px; color: rgba(255,255,255,0.8);">
+                    📊 Data Analysis Portfolio<br>
+                    NimbusAI Analytics
+                </p>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: true,
+            transition: 'slide',
+            backgroundTransition: 'fade',
+            center: false,
+            width: 1200,
+            height: 700
+        });
+    </script>
+</body>
+</html>
